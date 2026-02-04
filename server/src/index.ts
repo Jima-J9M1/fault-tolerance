@@ -68,7 +68,7 @@ app.post(
 
 // GET /commands/:id
 app.get("/commands/:id", (req: Request, res: Response) => {
-  const { id } = req.params;
+  const id = typeof req.params.id === "string" ? req.params.id : String(req.params.id?.[0] || "");
   const cmd = getCommandById(id);
   if (!cmd) {
     return res.status(404).json({ error: "Command not found" });
@@ -115,7 +115,7 @@ app.post(
 app.post(
   "/agent/commands/:id/complete",
   (req: Request<{ id: string }, unknown, AgentCompleteRequestBody>, res: Response) => {
-    const { id } = req.params;
+    const id = typeof req.params.id === "string" ? req.params.id : String(req.params.id?.[0] || "");
     const { agentId, status, result } = req.body || {};
 
     if (!agentId || typeof agentId !== "string") {

@@ -7,9 +7,9 @@ const DB_PATH = process.env.COMMAND_DB_PATH || "commands.db";
 // Lease timeout in milliseconds for RUNNING commands before they are considered stale
 const DEFAULT_LEASE_TIMEOUT_MS = 60_000;
 
-let db: Database.Database | null = null;
+let db: Database | null = null;
 
-export function getDb(): Database.Database {
+export function getDb(): Database {
   if (!db) {
     db = new Database(DB_PATH);
     db.pragma("journal_mode = WAL");
@@ -18,7 +18,7 @@ export function getDb(): Database.Database {
   return db;
 }
 
-function migrate(database: Database.Database) {
+function migrate(database: Database) {
   database
     .prepare(
       `
