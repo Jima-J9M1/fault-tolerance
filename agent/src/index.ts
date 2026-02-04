@@ -11,17 +11,20 @@ interface AgentConfig {
 }
 
 function parseArgs(argv: string[]): AgentConfig {
-  let serverUrl = process.env.SERVER_URL || "http://localhost:3000";
-  let agentId = process.env.AGENT_ID || `agent-${crypto.randomUUID()}`;
+  const envServerUrl = process.env.SERVER_URL;
+  const envAgentId = process.env.AGENT_ID;
+
+  let serverUrl: string = envServerUrl ?? "http://localhost:3000";
+  let agentId: string = envAgentId ?? `agent-${crypto.randomUUID()}`;
   let killAfterSeconds: number | undefined;
   let randomFailures = false;
 
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--server-url" && argv[i + 1]) {
-      serverUrl = argv[++i];
+      serverUrl = argv[++i] as string;
     } else if (arg === "--agent-id" && argv[i + 1]) {
-      agentId = argv[++i];
+      agentId = argv[++i] as string;
     } else if (arg === "--kill-after" && argv[i + 1]) {
       const n = Number(argv[++i]);
       if (!Number.isNaN(n) && n > 0) {
