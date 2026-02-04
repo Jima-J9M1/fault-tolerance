@@ -1,0 +1,30 @@
+services:
+  server:
+    build:
+      context: ./server
+    container_name: ft-server
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - COMMAND_DB_PATH=/data/commands.db
+    volumes:
+      - server-data:/data
+
+  agent:
+    build:
+      context: ./agent
+    container_name: ft-agent
+    depends_on:
+      - server
+    environment:
+      - SERVER_URL=http://server:3000
+      # Uncomment to simulate crashes inside the container:
+      # - KILL_AFTER=5
+      # - RANDOM_FAILURES=true
+
+volumes:
+  server-data:
+    driver: local
+
+
