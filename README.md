@@ -285,6 +285,47 @@ We will wire these scripts as the implementation is added.
 
 ---
 
+## Running with Docker (Optional)
+
+If you have Docker and docker-compose installed, you can run the whole system with a single command.
+
+### Build & Run
+
+From the project root:
+
+```bash
+docker compose up --build
+```
+
+This will:
+
+- Build `server` image from `server/Dockerfile` and expose it on `localhost:3000`.
+- Build `agent` image from `agent/Dockerfile` and connect it to the server via Docker network.
+- Persist the SQLite DB (`commands.db`) in a named volume (`server-data`).
+
+You can then use the same `curl` commands as in the local section against `http://localhost:3000`.
+
+To stop everything:
+
+```bash
+docker compose down
+```
+
+You can remove persisted DB data (start fresh) with:
+
+```bash
+docker compose down -v
+```
+
+If you want to simulate crashes inside the agent container, you can either:
+
+- Override the container command in `docker-compose.yml`, or
+- Run an extra agent container with different CLI flags.
+
+For local debugging, it is usually easier to run crash scenarios directly with `npm run dev` on your host.
+
+---
+
 ## Testing & Verification Plan
 
 The following manual tests will be supported (with simple scripts or curl commands):
