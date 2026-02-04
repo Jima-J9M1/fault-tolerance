@@ -14,3 +14,7 @@ build
 .env.development.local
 /agent/node_modules
 /server/node_modules
+commands.db
+commands.db-shm
+commands.db-wal
+.cursorrules
